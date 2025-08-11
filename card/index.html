@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡片</title>
+</head>
+<body>
+    <!-- 导航条 -->
+    <div class="nav-bar">
+        <span class="nav-bar-item">导航条1</span>
+        <span class="nav-bar-item">导航条2</span>
+        <span class="nav-bar-item">导航条3</span>
+    </div>
+    <!-- 卡片 -->
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2>卡片标题</h2>
+            </div>
+            <div class="card-body">
+                <p>卡片内容</p>
+            </div>
+            <div class="card-footer">
+                <button>按钮</button>
+            </div>
+        </div>
+    
+        <div class="card">
+            <button class="close-button">X</button>
+            <div class="card-header">
+                <h2>卡片标题</h2>
+            </div>
+            <div class="card-body">
+                <p>卡片内容</p>
+            </div>
+            <div class="card-footer">
+                <button onclick="handleClick()">按钮</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .nav-bar {
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid #24c44f;
+            position: sticky;
+            top: 0;
+            height: 44px;
+            box-sizing: border-box;
+        }
+        .nav-bar-item {
+            padding: 10px;
+        }
+        .nav-bar :nth-child(2){
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .nav-bar :nth-child(3){
+            /* margin-left: auto; */
+        }
+        .container {
+            display: flex;
+            gap: 10px;
+            /* 减去navbar的高度 */  
+            min-height: calc(100vh - 44px);
+        }
+        .card {
+            width: 300px;
+            min-height: 300px;
+            border: 1px solid #000;
+            
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-sizing: border-box;
+        }
+        .card-header{
+            border-bottom: 1px solid #24c44f;
+        }
+        .card-footer{
+            border-top: 1px solid #24c44f;
+            margin-top: auto;
+        }
+        .close-button {
+            position: absolute;
+            top:0;
+            right: 0;
+        }
+    </style>
+    <script>
+        function handleClick() {
+            const cardBody = document.querySelector('.card-body');
+            cardBody.style.height = '100vh';
+        }
+    </script>
+</body>
+</html>

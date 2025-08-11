@@ -1,0 +1,47 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: sans-serif;
+    overflow: hidden; /* 防止拖拽时出现滚动条 */
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    border: 1px solid #ccc;
+}
+
+.left-panel, .right-panel {
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+.left-panel {
+    flex-grow: 0; /* 不自动增长 */
+    flex-shrink: 0; /* 不自动收缩 */
+    flex-basis: 300px; /* 初始宽度 */
+    background-color: #f0f0f0;
+}
+
+.right-panel {
+    flex-grow: 1; /* 自动填充剩余空间 */
+    background-color: #e9e9e9;
+}
+
+.resizer {
+    width: 5px;
+    cursor: move;
+    background-color: #ccc;
+}
+
+.resizer:hover {
+    background-color: #aaa;
+}
+
+/* 拖拽时的样式，可选 */
+body.resizing {
+    cursor: wait;
+    user-select: none;
+}

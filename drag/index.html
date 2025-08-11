@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可拖拽两栏布局</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="left-panel">
+            <h2>左侧栏</h2>
+            <p>这里是左侧内容区域，它的宽度可以被拖拽调整。</p>
+        </div>
+
+        <div class="resizer" id="resizer"></div>
+
+        <div class="right-panel">
+            <h2>右侧栏</h2>
+            <p>这里是右侧内容区域，它的宽度会根据左侧栏的调整而自动变化。</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
